@@ -1,0 +1,22 @@
+{
+  "agent_name": "Team Notifier Agent",
+  "agent_id": "6998c16b344803d1bba89428",
+  "description": "Composes and sends a structured Slack message to a configured team channel containing call classification, summary, lead info, and recommended next steps.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "slack_message_sent": "string",
+    "channel": "string",
+    "message_preview": "string",
+    "delivery_status": "string",
+    "timestamp": "string"
+  },
+  "example_response": {
+    "slack_message_sent": "sample string",
+    "channel": "sample string",
+    "message_preview": "sample string",
+    "delivery_status": "sample string",
+    "timestamp": "sample string"
+  }
+}

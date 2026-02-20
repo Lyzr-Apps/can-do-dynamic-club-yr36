@@ -1,0 +1,24 @@
+{
+  "agent_name": "Call Classifier Agent",
+  "agent_id": "6998c15cf1e095e49ae10241",
+  "description": "Analyzes completed call transcripts to classify outcome (interested, not interested, callback, voicemail, no answer) and generates a concise summary with key takeaways.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "classification": "string",
+    "summary": "string",
+    "key_takeaways": "string",
+    "next_steps": "string",
+    "lead_quality_score": "string",
+    "sentiment": "string"
+  },
+  "example_response": {
+    "classification": "sample string",
+    "summary": "sample string",
+    "key_takeaways": "sample string",
+    "next_steps": "sample string",
+    "lead_quality_score": "sample string",
+    "sentiment": "sample string"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "workflow": {
+    "name": "Outbound Call Hub",
+    "description": "Places outbound voice calls to leads, classifies call outcomes, and notifies the team via Slack",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Call Trigger (Webhook / Dashboard)",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "outbound_call_agent",
+        "type": "Agent",
+        "label": "Outbound Call Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998c15c344803d1bba89426",
+        "agent_type": "voice",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.4,
+        "top_p": 0.95,
+        "voice_config": {
+          "initiator": "human",
+          "message": "",
+          "language": "English",
+          "voice": "sage"
+        }
+      },
+      {
+        "id": "call_classifier_agent",
+        "type": "Agent",
+        "label": "Call Classifier Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998c15cf1e095e49ae10241",
+        "agent_type": "json",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "top_p": 1
+      },
+      {
+        "id": "team_notifier_agent",
+        "type": "Agent",
+        "label": "Team Notifier Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6998c16b344803d1bba89428",
+        "agent_type": "json",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "top_p": 1,
+        "tool_configs": [
+          {
+            "tool_name": "slack",
+            "tool_source": "composio",
+            "action_names": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS"],
+            "persist_auth": true
+          }
+        ]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Notification Sent",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "outbound_call_agent" },
+      { "source": "outbound_call_agent", "target": "call_classifier_agent" },
+      { "source": "call_classifier_agent", "target": "team_notifier_agent" },
+      { "source": "team_notifier_agent", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "name": "Outbound Call Agent",
+      "agent_id": "6998c15c344803d1bba89426",
+      "type": "voice",
+      "description": "Places outbound voice calls using provided phone number and context. Conducts conversation following a guided script, handles objections, and records full transcript.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "voice_config": {
+        "initiator": "human",
+        "message": "",
+        "language": "English",
+        "voice": "sage"
+      },
+      "tool_configs": [],
+      "response_schema_file": "response_schemas/outbound_call_agent_response.json"
+    },
+    {
+      "name": "Call Classifier Agent",
+      "agent_id": "6998c15cf1e095e49ae10241",
+      "type": "json",
+      "description": "Analyzes completed call transcripts to classify outcome (interested, not interested, callback, voicemail, no answer) and generates a concise summary with key takeaways.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tool_configs": [],
+      "response_schema_file": "response_schemas/call_classifier_agent_response.json"
+    },
+    {
+      "name": "Team Notifier Agent",
+      "agent_id": "6998c16b344803d1bba89428",
+      "type": "json",
+      "description": "Composes and sends a structured Slack message to a configured team channel containing call classification, summary, lead info, and recommended next steps.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tool_configs": [
+        {
+          "tool_name": "slack",
+          "tool_source": "composio",
+          "action_names": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS"],
+          "persist_auth": true
+        }
+      ],
+      "response_schema_file": "response_schemas/team_notifier_agent_response.json"
+    }
+  ]
+}

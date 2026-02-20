@@ -1,0 +1,8 @@
+{
+  "agent_name": "Outbound Call Agent",
+  "agent_id": "6998c15c344803d1bba89426",
+  "description": "Places outbound voice calls using provided phone number and context. Conducts conversation following a guided script, handles objections, and records full transcript.",
+  "agent_type": "voice",
+  "accessor": "websocket",
+  "auto_generated": true
+}
